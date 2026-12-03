@@ -514,81 +514,8 @@ export const truncateText = (text, limit): string => {
 };
 
 export const validateMilitaryTime = (timeEntered): boolean => {
-  // * Time in 24 clock, no colon -- 03/05/2021 MF
-
-  // * all digits-- 03/05/2021 MF
-  // * length is 4
-  // * first digit is either a 0 or 1 or 2
-  // * second digit is either a 0 or 1 or 2 or 3 or 4 or 5
-  // * third digit is either a 0 or 1 or 2 or 3 or 4 or 5
-
-  // * Make sure that it is a string-- 03/05/2021 MF
-
-  let validTimeFormat = true;
-
-  let timeEnteredString = "";
-
-  if (typeof formatToString(timeEntered) === "string") {
-    timeEnteredString = formatToString(timeEntered);
-
-    timeEnteredString = timeEnteredString.trim();
-
-    if (timeEnteredString.length !== 4) {
-      validTimeFormat = false;
-    } else {
-      if (
-        isNaN(parseInt(timeEnteredString.charAt(0))) ||
-        isNaN(parseInt(timeEnteredString.charAt(1))) ||
-        isNaN(parseInt(timeEnteredString.charAt(2))) ||
-        isNaN(parseInt(timeEnteredString.charAt(3)))
-      ) {
-        validTimeFormat = false;
-      }
-
-      if (
-        timeEnteredString.charAt(0) !== "0" &&
-        timeEnteredString.charAt(0) !== "1" &&
-        timeEnteredString.charAt(0) !== "2"
-      ) {
-        validTimeFormat = false;
-      }
-
-      if (
-        timeEnteredString.charAt(0) === "2" &&
-        timeEnteredString.charAt(1) !== "0" &&
-        timeEnteredString.charAt(1) !== "1" &&
-        timeEnteredString.charAt(1) !== "2" &&
-        timeEnteredString.charAt(1) !== "3" &&
-        timeEnteredString.charAt(1) !== "4"
-      ) {
-        validTimeFormat = false;
-      }
-
-      if (
-        timeEnteredString.charAt(0) === "2" &&
-        timeEnteredString.charAt(1) !== "4" &&
-        timeEnteredString.charAt(2) !== "0" &&
-        timeEnteredString.charAt(3) !== "0"
-      ) {
-        validTimeFormat = false;
-      }
-
-      if (
-        timeEnteredString.charAt(2) !== "0" &&
-        timeEnteredString.charAt(2) !== "1" &&
-        timeEnteredString.charAt(2) !== "2" &&
-        timeEnteredString.charAt(2) !== "3" &&
-        timeEnteredString.charAt(2) !== "4" &&
-        timeEnteredString.charAt(2) !== "5"
-      ) {
-        validTimeFormat = false;
-      }
-    }
-  } else {
-    validTimeFormat = false;
-  }
-
-  return validTimeFormat;
+  const time = formatToString(timeEntered);
+  return typeof time === "string" && /^(?:[01][0-9]|2[0-3])[0-5][0-9]$/.test(time.trim());
 };
 
 export const convertTemperature = (temperatureScale, temperature): string => {

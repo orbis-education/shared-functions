@@ -21,7 +21,8 @@ import {
   isNonEmptyArray,
   isValidURL,
   normalizeDate,
-  removeForwardSlashes
+  removeForwardSlashes,
+  validateMilitaryTime
 } from "../index.js";
 
 afterEach(() => {
@@ -116,6 +117,16 @@ describe("string helpers", () => {
     expect(removeForwardSlashes("12/34/56")).toBe("123456");
     expect(removeForwardSlashes("no-slashes")).toBe("no-slashes");
     expect(removeForwardSlashes("")).toBe("");
+  });
+});
+
+describe("validateMilitaryTime", () => {
+  it("validates military time strings", () => {
+    expect(validateMilitaryTime("0000")).toBe(true);
+    expect(validateMilitaryTime("2359")).toBe(true);
+    expect(validateMilitaryTime("2400")).toBe(false);
+    expect(validateMilitaryTime("2410")).toBe(false);
+    expect(validateMilitaryTime("1200")).toBe(true);
   });
 });
 

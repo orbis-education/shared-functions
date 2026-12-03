@@ -260,21 +260,8 @@ const truncateText = (text, limit) => {
 	} else return text;
 };
 const validateMilitaryTime = (timeEntered) => {
-	let validTimeFormat = true;
-	let timeEnteredString = "";
-	if (typeof formatToString(timeEntered) === "string") {
-		timeEnteredString = formatToString(timeEntered);
-		timeEnteredString = timeEnteredString.trim();
-		if (timeEnteredString.length !== 4) validTimeFormat = false;
-		else {
-			if (isNaN(parseInt(timeEnteredString.charAt(0))) || isNaN(parseInt(timeEnteredString.charAt(1))) || isNaN(parseInt(timeEnteredString.charAt(2))) || isNaN(parseInt(timeEnteredString.charAt(3)))) validTimeFormat = false;
-			if (timeEnteredString.charAt(0) !== "0" && timeEnteredString.charAt(0) !== "1" && timeEnteredString.charAt(0) !== "2") validTimeFormat = false;
-			if (timeEnteredString.charAt(0) === "2" && timeEnteredString.charAt(1) !== "0" && timeEnteredString.charAt(1) !== "1" && timeEnteredString.charAt(1) !== "2" && timeEnteredString.charAt(1) !== "3" && timeEnteredString.charAt(1) !== "4") validTimeFormat = false;
-			if (timeEnteredString.charAt(0) === "2" && timeEnteredString.charAt(1) !== "4" && timeEnteredString.charAt(2) !== "0" && timeEnteredString.charAt(3) !== "0") validTimeFormat = false;
-			if (timeEnteredString.charAt(2) !== "0" && timeEnteredString.charAt(2) !== "1" && timeEnteredString.charAt(2) !== "2" && timeEnteredString.charAt(2) !== "3" && timeEnteredString.charAt(2) !== "4" && timeEnteredString.charAt(2) !== "5") validTimeFormat = false;
-		}
-	} else validTimeFormat = false;
-	return validTimeFormat;
+	const time = formatToString(timeEntered);
+	return typeof time === "string" && /^(?:[01][0-9]|2[0-3])[0-5][0-9]$/.test(time.trim());
 };
 const convertTemperature = (temperatureScale, temperature) => {
 	const temperatureFloat = parseFloat(temperature);
